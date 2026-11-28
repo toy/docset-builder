@@ -146,9 +146,6 @@ jobs:
   create-pr:
     needs: build
     if: needs.build.outputs.branch
-    environment:
-      name: pr-approval
-      deployment: false
     runs-on: ubuntu-latest
     env:
       BRANCH: ${{ needs.build.outputs.branch }}
