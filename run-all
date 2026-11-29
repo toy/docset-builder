@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+mapfile -t repositories < <(
+  gh search code 'toy/docset-builder/.github/workflows/build.yml@main' \
+    --owner toy \
+    --filename '.github/workflows/' \
+    --limit 1000 \
+    --json repository \
+    | jq -r '.[] | .repository.nameWithOwner'
+)
+
+status=0
+for repo in "${repositories[@]}"; do
+  if ! gh workflow run build.yml --repo "$repo"; then
+    status=1
+  fi
+done
+exit "$status"
